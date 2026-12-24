@@ -2,11 +2,12 @@
 
 **終了処理のたびにこのファイルを更新する。開始処理のたびに最初に読む。** 手順・ルールは `AGENTS.md`、ここは「いまどこまで来ていて、次に何をするか」だけ。
 
-最終更新: 2026-12-23(Claude Code・Mac mini)
+最終更新: 2026-12-24(Claude Code・Mac mini)
 
 ## 待ち事項・保留アラート
 
-- ⏳ **11th アルバム「恋雪(RENSETSU)」(10曲)の CTA を掲載(2026-12-23・本番反映済み)**。ヒーローとアルバム欄の先頭。ストア発売は 12/24 で未掲載のため、リンクは MWM のアルバムページ・文言は「MURAKAMI WORKS Musicで先行公開中」。**ストア掲載を確認したら**、リンクを `#music-players`、文言を「2026.12.24 ストリーミング配信開始/配信中」にし、`songs-data.js` に 10 曲を足して `npm run deploy`
+- ✅ **11th アルバム「恋雪(RENSETSU)」(10曲)をストア配信中の表示に切り替え(2026-12-24)**。Apple Music JP に10曲、Spotify は DistroKid の公開通知で掲載を確認。ヒーローとアルバム欄のリンク=`#music-players`・文言=「2026.12.24 ストリーミング配信開始/配信中」。曲一覧は 165 曲(10 曲追加・曲名と読みは `mwm_main/new-releases/rensetsu/`・releaseDate は MWM 公開日 2026-12-23)。10 曲とも MWM の曲ページが開くことを確認
+- ✅ **main の必須検査を「Vercel」から `check`・`secrets` に入れ替え(2026-12-23・オーナー承認)**。Vercel 撤退後は検査が動かずマージできなかったため
 - ✅ **2026-10-23 10th アルバム「tasogare」(12曲)を本番公開(PR #96)**。Apple Music JP に 10/23 付けで載ったのを確認してから `npm run deploy`。ヒーロー=「NEW ALBUM『tasogare』2026.10.23 ストリーミング配信開始」、アルバム欄の先頭に `TASOGARE.jpg`(MWM のジャケット 1400px を 1000px の JPEG に)、曲一覧 155 曲(8 曲目は差し替え後の「何年先も　あなたへ」)。曲名・読み・URL は `mwm_main/new-releases/tasogare/`(8 曲目は `tasogare-08/`)から取り、12 曲とも MWM の曲ページが開くことを確認。songs-data.js の releaseDate は KAGEROU と同じく MWM 公開日(2026-10-16)。本番 https://appriver.jp で表示を確認済み
 - ✅ **`.node-version` を 22.23.4 へ(2026-10-23)**。22.18.0 は同日 Mac mini の nodenv から削除したため、検査もデプロイも動かなくなっていた
 - ✅ **ホスティングを Vercel から Cloudflare Workers `appriver-official` へ移行(2026-10-15 完了)**。10/14 にいったん戻し、10/15 に再挑戦して切り替えた。経過は `docs/dns/2026-10-14-移行前のDNS控え-お名前.md`。**本番反映は `npm run deploy`、push では本番は変わらない**。Vercel の appriver-official-site は数日様子を見てから削除(オーナーの手)。短縮 URL の行き先は 10/15 に新しいアーティストページ・MWM へ直した(AGENTS.md)
